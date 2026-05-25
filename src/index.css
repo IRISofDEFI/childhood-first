@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,14 +6,14 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 230 56% 24%;
+    --background: 0 0% 6%;
+    --foreground: 0 0% 83%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 230 56% 24%;
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 83%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 230 56% 24%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 83%;
 
     --primary: 230 56% 24%;
     --primary-foreground: 0 0% 100%;
@@ -21,8 +21,8 @@
     --secondary: 210 89% 66%;
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 230 20% 40%;
+    --muted: 0 0% 13%;
+    --muted-foreground: 0 0% 58%;
 
     --accent: 326 82% 52%;
     --accent-foreground: 0 0% 100%;
@@ -36,19 +36,19 @@
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
     --ring: 326 82% 52%;
 
     --radius: 0.5rem;
 
-    --sidebar-background: 230 56% 24%;
-    --sidebar-foreground: 0 0% 100%;
+    --sidebar-background: 0 0% 6%;
+    --sidebar-foreground: 0 0% 83%;
     --sidebar-primary: 326 82% 52%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 210 89% 66%;
     --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 230 40% 30%;
+    --sidebar-border: 0 0% 18%;
     --sidebar-ring: 326 82% 52%;
   }
 }
@@ -58,12 +58,21 @@
     @apply border-border;
   }
 
-  body {
-    @apply bg-background text-foreground font-sans antialiased;
+  html {
+    overflow-x: hidden;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-display;
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    overflow-x: hidden;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+
+  h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
   }
 }
 
@@ -95,3 +104,18 @@
 .float-circle-2 { animation: float-2 10s ease-in-out infinite; }
 .float-circle-3 { animation: float-3 12s ease-in-out infinite; }
 .float-circle-4 { animation: float-4 9s ease-in-out infinite; }
+
+/* Pink underline animation for "theft" */
+@keyframes theft-underline-grow {
+  from { background-size: 0% 3px; }
+  to   { background-size: 100% 3px; }
+}
+
+.theft-underline {
+  background-image: linear-gradient(#E91E8C, #E91E8C);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 3px;
+  animation: theft-underline-grow 1s ease 0.6s forwards;
+  padding-bottom: 2px;
+}
